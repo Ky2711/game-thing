@@ -1,4 +1,6 @@
-
+// Quincy Williams made a player class to keep track of player functions and attributes for the game
+//This class is used as a key in the tower HashMap and Visuauls so it has a hashCode() which uses the player's ID so players can be found
+// equals also compares player IDs so equal players are treated as the same key
 import java.util.Random;
 
 public class Player extends GameObj {
@@ -10,15 +12,8 @@ public class Player extends GameObj {
     public int facingX = 1;
     public int facingY = 0;
 
-    public Player(int positionX, int positionY, int width, int height, String playerName, String playerID) {
-        super(positionX, positionY, width, height);
-
-        this.playerName = playerName;
-        this.playerID = playerID;
-    }
-
     public Player(String playerName, Boolean botCheck) {
-        super(randomPosition(), randomPosition(), 25, 25);
+        super(randomPositionX(), randomPositionY(), 25, 25);
 
         this.playerName = playerName;
         this.bot = botCheck;
@@ -26,20 +21,20 @@ public class Player extends GameObj {
     }
 
     public Player() {
-        super(randomPosition(), randomPosition(), 25, 25);
+        super(randomPositionX(), randomPositionY(), 25, 25);
 
         this.playerName = "UnnamedPlayer";
         this.playerID = randomID();
     }
 
-    private static int randomPosition() {
+    private static int randomPositionX() {
         Random random = new Random();
-        return random.nextInt(-3, 3);
+        return random.nextInt(160, 315);
     }
 
-    private static String randomID() {
+    private static int randomPositionY() {
         Random random = new Random();
-        return String.valueOf(random.nextInt());
+        return random.nextInt(200, 280);
     }
 
     public String getPlayerName() {

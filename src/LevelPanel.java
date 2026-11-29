@@ -1,3 +1,4 @@
+//Quincy also did some connection changes to make it work with controller. mostly katherine.
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
@@ -10,8 +11,7 @@ import javax.swing.*;
 
 public class LevelPanel extends JPanel {
 
-    private JLabel wizardChar;
-    private JLabel npcChar;
+
     private Ellipse2D.Double oval;
     private boolean moveRight;
     private boolean moveLeft;
@@ -20,9 +20,12 @@ public class LevelPanel extends JPanel {
     private Timer movementTimer;
     private int ovalX;
     private int ovalY;
+    private Controller controller;
 
-    public LevelPanel(GridBagLayout layout) {
-        super(layout);
+    public LevelPanel(Controller controller) {
+
+        super(null);
+        this.controller = controller;
     }
 
     @Override
@@ -45,7 +48,7 @@ public class LevelPanel extends JPanel {
 
     }
 
-    public void drawNPCPlayer(GridBagConstraints position) {
+    /*public void drawNPCPlayer(GridBagConstraints position) {
 
         ImageIcon icon = new ImageIcon(getClass().getResource("/images/Wizard.png"));
         // Getting the image this way prevents the debugger from not being able to find it...
@@ -56,9 +59,9 @@ public class LevelPanel extends JPanel {
 
         add(npcChar, position);
 
-    }
+    }*/
 
-    public void drawPlayer(GridBagConstraints position) {
+    /*public void drawPlayer(GridBagConstraints position) {
 
         ImageIcon icon = new ImageIcon(getClass().getResource("/images/Idle_2.png"));
         Image wizard = icon.getImage();
@@ -69,115 +72,13 @@ public class LevelPanel extends JPanel {
         add(wizardChar, position);
 
         setUpControls();
-    }
+    }*/
 
     public void drawProjectile(Graphics g) {
         // TODO
     }
 
-    public void setUpControls() {
-
-        getInputMap(WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke("pressed RIGHT"), "rightPressed");
-
-        getInputMap(WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke("released RIGHT"), "rightReleased");
-
-        getActionMap().put("rightPressed", new AbstractAction() {
-            public void actionPerformed(ActionEvent e) {
-                moveRight = true;
-            }
-        });
-
-        getActionMap().put("rightReleased", new AbstractAction() {
-            public void actionPerformed(ActionEvent e) {
-                moveRight = false;
-            }
-        });
-
-        getInputMap(WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke("pressed LEFT"), "leftPressed");
-
-        getInputMap(WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke("released LEFT"), "leftReleased");
-
-        getActionMap().put("leftPressed", new AbstractAction() {
-            public void actionPerformed(ActionEvent e) {
-                moveLeft = true;
-            }
-        });
-
-        getActionMap().put("leftReleased", new AbstractAction() {
-            public void actionPerformed(ActionEvent e) {
-                moveLeft = false;
-            }
-        });
-
-        getInputMap(WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke("pressed UP"), "upPressed");
-
-        getInputMap(WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke("released UP"), "upReleased");
-
-        getActionMap().put("upPressed", new AbstractAction() {
-            public void actionPerformed(ActionEvent e) {
-                moveUp = true;
-            }
-        });
-
-        getActionMap().put("upReleased", new AbstractAction() {
-            public void actionPerformed(ActionEvent e) {
-                moveUp = false;
-            }
-        });
-
-        getInputMap(WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke("pressed DOWN"), "downPressed");
-
-        getInputMap(WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke("released DOWN"), "downReleased");
-
-        getActionMap().put("downPressed", new AbstractAction() {
-            public void actionPerformed(ActionEvent e) {
-                moveDown = true;
-            }
-        });
-
-        getActionMap().put("downReleased", new AbstractAction() {
-            public void actionPerformed(ActionEvent e) {
-                moveDown = false;
-            }
-        });
-
-        getInputMap(WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke("SPACE"), "shoot");
-
-        getActionMap().put("shoot", new AbstractAction() {
-            public void actionPerformed(ActionEvent e) {
-                shootProjectile();
-            }
-        });
-
-        movementTimer = new Timer(50, e -> {
-            int newX = wizardChar.getX();
-            int newY = wizardChar.getY();
-
-            if (moveRight) {
-                newX += 7;
-            }
-
-            if (moveLeft) {
-                newX -= 7;
-            }
-
-            if (moveUp) {
-                newY -= 7;
-            }
-
-            if (moveDown) {
-                newY += 7;
-            }
-
-            if (canMoveTo(newX, newY)) {
-                wizardChar.setLocation(newX, newY);
-            }
-        });
-
-        movementTimer.start();
-    }
-
-    private boolean canMoveTo(int newX, int newY) {
+    public boolean canMoveTo(int newX, int newY) {
         if (oval == null) {
             return false;
         }
@@ -190,26 +91,11 @@ public class LevelPanel extends JPanel {
         return oval.contains(hitboxX, hitboxY, hitboxWidth, hitboxHeight);
     }
 
-    private void shootProjectile() {
-        JLabel projectile = new JLabel();
-
-        projectile.setOpaque(true);
-        projectile.setBackground(Color.RED);
-        projectile.setSize(5, 5);
-
-        int startx = wizardChar.getX() + wizardChar.getWidth();
-        int starty = wizardChar.getY() + wizardChar.getHeight() / 2;
-
-        projectile.setLocation(startx, starty);
-
-        add(projectile);
-        repaint();
-
-        Timer projectileTimer = new Timer(20, e -> {
-            projectile.setLocation(projectile.getX() + 5, projectile.getY());
-        });
-
-        projectileTimer.start();
+    public int getOvalX() {
+        return ovalX;
     }
 
+    public int getOvalY() {
+        return ovalY;
+    }
 }

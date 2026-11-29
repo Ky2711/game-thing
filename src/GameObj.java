@@ -1,3 +1,7 @@
+import java.util.Random;
+
+//Quincy Williams abstract parent class for Player and Projectile class to allow them to both serve as keys in a hashmap
+//parent class for objects used as keys in the game's main HashMap
 public abstract class GameObj {
 
     protected int positionX;
@@ -39,6 +43,11 @@ public abstract class GameObj {
 
     public void setPositionY(int positionY) {
         this.positionY = positionY;
+    }
+
+    protected String randomID() {
+        Random random = new Random();
+        return String.valueOf(random.nextInt());
     }
 
     public void setWidth(int width) {

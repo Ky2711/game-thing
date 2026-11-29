@@ -1,4 +1,7 @@
-
+//Quincy Williams made the controller class to monitor the games backend logic including things like winning and dying or creating players. it also keeps track of movement for objects.
+// This class uses a HashMap to store GameObj which can be players or projectiles and the floor they are currently on
+// The HashMap uses each object's hashCode to determine where its stored and found.
+// this is important because we check often for players and projectiles interacting on the same floor.
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Random;
@@ -8,6 +11,9 @@ public class Controller {
     private HashMap<GameObj, Integer> towerMap;
     private Random rand = new Random();
     private HashMap<Integer, Boolean> duelStarted = new HashMap<>();
+    private Player humanPlayer;
+    private int floor3Wins = 0;
+    private boolean spawnFloor3 = false;
     // player, room
     //private Projectile projectile;
     //private Coverage coverage;
@@ -33,7 +39,7 @@ public class Controller {
         duelStarted.put(3, false);
     }
 
-    public void updategame(int ovalX, int ovalY, int ovalWidth, int ovalHeight) {
+    public void updateGame(int ovalX, int ovalY, int ovalWidth, int ovalHeight) {
         ArrayList<GameObj> playerToRemove = new ArrayList<>();
         ArrayList<GameObj> projectileToRemove = new ArrayList<>();
         ArrayList<Projectile> projectileToAdd = new ArrayList<>();
@@ -47,7 +53,7 @@ public class Controller {
                 checkDuel(player);
 
                 if (player.isBot()) {
-                    Projectile projectile = updateBot(player);
+                    Projectile projectile = updateBot(player, ovalX, ovalY, ovalWidth, ovalHeight);
 
                     if (projectile != null) {
                         projectileToAdd.add(projectile);
@@ -56,7 +62,15 @@ public class Controller {
 
                 if (playerWin(player) && !player.isDead()) {
                     int floor = towerMap.get(player);
-                    moveUpRoom(player);
+
+                    if (floor == 3 && player == humanPlayer) {
+                        floor3Wins++;
+                        spawnFloor3 = true;
+                    }
+                    else {
+                        System.out.println(player.getPlayerName() + " won floor" + floor + " and is moving up");
+                        moveUpRoom(player);
+                    }
                     duelStarted.put(floor, false);
                 }
             }
@@ -79,9 +93,27 @@ public class Controller {
         for (GameObj obj : projectileToRemove) {
             towerMap.remove(obj);
         }
+
+        if (spawnFloor3) {
+            createPlayer("Floor3Bot", 3, true);
+            spawnFloor3 = false;
+        }
     }
 
-    public boolean playerWin(Player player) {
+    public Player getHumanPlayer() {
+        return humanPlayer;
+    }
+
+    public int getFloor3Wins() {
+        return floor3Wins;
+    }
+
+    public void playerShoot(Player player) {
+        Projectile projectile = player.shoot();
+        towerMap.put(projectile, towerMap.get(projectile.getOwner()));
+    }
+
+    private boolean playerWin(Player player) {
         int floor = towerMap.get(player);
         int playersOnFloor = 0;
 
@@ -131,9 +163,13 @@ public class Controller {
         }
     }
 
-    private void createPlayer(String name, int floor) {
-        Player player = new Player(name, true);
+    public void createPlayer(String name, int floor, boolean bot) {
+        Player player = new Player(name, bot);
         towerMap.put(player, floor);
+
+        if (!bot) {
+            humanPlayer = player;
+        }
     }
 
     private void checkCollisions(Player player,  ArrayList<GameObj> projectileToRemove) {
@@ -156,60 +192,73 @@ public class Controller {
 
     private void checkDead(Player player, ArrayList<GameObj> gamObj) {
         if (player.isDead()) {
+            System.out.println("Player " + player.getPlayerName() + " is dead");
             gamObj.add(player);
         }
     }
 
-    private Projectile updateBot(Player player) {
+    private Projectile updateBot(Player player, int ovalX, int ovalY, int ovalWidth, int ovalHeight) {
         int action = rand.nextInt(9);
+
+        int newX = player.getPositionX();
+        int newY = player.getPositionY();
 
         switch (action) {
             case 0:
-                player.setPositionX(player.getPositionX() + 7);
+                newX += 7;
                 player.setFacingX(1);
                 player.setFacingY(0);
                 break;
             case 1:
-                player.setPositionX(player.getPositionX() - 7);
+                newX -= 7;
                 player.setFacingX(-1);
                 player.setFacingY(0);
                 break;
             case 2:
-                player.setPositionY(player.getPositionY() + 7);
+                newY += 7;
                 player.setFacingY(1);
                 player.setFacingX(0);
                 break;
             case 3:
-                player.setPositionY(player.getPositionY() - 7);
+                newY -= 7;
                 player.setFacingY(-1);
                 player.setFacingX(0);
                 break;
             case 4:
-                player.setPositionX(player.getPositionX() + 7);
-                player.setPositionY(player.getPositionY() + 7);
+                newX += 7;
+                newY += 7;
                 player.setFacingX(1);
                 player.setFacingY(1);
                 break;
             case 5:
-                player.setPositionX(player.getPositionX() - 7);
-                player.setPositionY(player.getPositionY() + 7);
+                newX -= 7;
+                newY += 7;
                 player.setFacingX(-1);
                 player.setFacingY(1);
                 break;
             case 6:
-                player.setPositionX(player.getPositionX() + 7);
-                player.setPositionY(player.getPositionY() - 7);
+                newX += 7;
+                newY -= 7;
                 player.setFacingX(1);
                 player.setFacingY(-1);
                 break;
             case 7:
-                player.setPositionX(player.getPositionX() - 7);
-                player.setPositionY(player.getPositionY() - 7);
+                newX -= 7;
+                newY -= 7;
                 player.setFacingX(-1);
                 player.setFacingY(-1);
                 break;
             default:
                 return player.shoot();
+        }
+
+        int right = ovalX + ovalWidth;
+        int bottom = ovalY + ovalHeight;
+
+        if (newX >= ovalX && newX + player.getWidth() <= right && newY >= ovalY && newY + player.getHeight() <= bottom) {
+
+            player.setPositionX(newX);
+            player.setPositionY(newY);
         }
         return null;
     }
