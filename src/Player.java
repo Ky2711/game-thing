@@ -1,4 +1,8 @@
+
+import java.util.Random;
+
 public class Player extends GameObj {
+    
     private String playerName;
     private String playerID;
     public int health = 3;
@@ -10,8 +14,28 @@ public class Player extends GameObj {
         this.playerID = playerID;
     }
 
-    public Player() {
+    public Player(String playerName) {
+        super(randomPosition(), randomPosition(), 25, 25);
 
+        this.playerName = playerName;
+        this.playerID = randomID();
+    }
+
+    public Player() {
+        super(randomPosition(), randomPosition(), 25, 25);
+
+        this.playerName = "UnnamedPlayer";
+        this.playerID = randomID();
+    }
+
+    private static int randomPosition() {
+        Random random = new Random();
+        return random.nextInt(-3, 3);
+    }
+
+    private static String randomID() {
+        Random random = new Random();
+        return String.valueOf(random.nextInt());
     }
 
     public String getPlayerName() {

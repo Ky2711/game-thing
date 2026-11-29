@@ -10,6 +10,12 @@ import javax.swing.JPanel;
 
 public class GUI {
 
+    private Controller controller = new Controller();
+
+    private LevelPanel floorScreen1;
+    private LevelPanel floorScreen2;
+    private LevelPanel floorScreen3;
+
     public GUI() {
 
         JFrame frame = new JFrame("Wizard Tower Game");
@@ -24,14 +30,18 @@ public class GUI {
                                                     // that represent different rooms.
 
         JPanel startScreen = new JPanel(new GridBagLayout()); // needs a layout so it
-        LevelPanel floorScreen1 = new LevelPanel(new GridBagLayout()); // won't just ignore setBounds()
+        floorScreen1 = new LevelPanel(new GridBagLayout()); // won't just ignore setBounds()
         // GridBagLayout (+constraints) is one that is pretty simple to use because you just have to change the insets
         // or x and y position for restraints for each object you draw and attach those constraints as an argument
         // also I had to make a custom class that extends JPanel for levels to draw to the panel instead of the screen
         // so it would display properly lol
+        floorScreen2 = new LevelPanel(new GridBagLayout());
+        floorScreen3 = new LevelPanel(new GridBagLayout());
 
         cardPanel.add(startScreen, "StartScreen");
         cardPanel.add(floorScreen1, "Floor1");
+        cardPanel.add(floorScreen2, "Floor2");
+        cardPanel.add(floorScreen3, "Floor3");
 
         GridBagConstraints position = new GridBagConstraints();
 
@@ -82,18 +92,37 @@ public class GUI {
         playerPosition.anchor = GridBagConstraints.CENTER;
         floorScreen1.drawPlayer(playerPosition);
 
-        GridBagConstraints npcPosition = new GridBagConstraints();
-        npcPosition.gridx = 1;
-        npcPosition.gridy = 0;
-        npcPosition.anchor = GridBagConstraints.CENTER;
-        floorScreen1.drawNPCPlayer(npcPosition);
-
+        drawPlayerInRoom("player1"); //TODO only if player exists
+        drawPlayerInRoom("player2");
+        drawPlayerInRoom("player3");
+        
         frame.add(cardPanel);
 
         frame.setVisible(true);
 
         cardLayout.show(cardPanel, "StartScreen");
         
+    }
+
+    private void drawPlayerInRoom(String playerName) { // TODO get position from player object
+
+        GridBagConstraints npcPosition = new GridBagConstraints();
+        npcPosition.gridx = 1;
+        npcPosition.gridy = 0;
+        npcPosition.anchor = GridBagConstraints.CENTER;
+
+        int roomNum = (int)controller.getMap().get(playerName);
+
+        if (roomNum == 1) {
+            floorScreen1.drawNPCPlayer(npcPosition);
+        }
+        if (roomNum == 2) {
+            floorScreen2.drawNPCPlayer(npcPosition);
+        }
+        if (roomNum == 3) {
+            floorScreen3.drawNPCPlayer(npcPosition);
+        }
+
     }
     
 }
