@@ -24,6 +24,7 @@ public abstract class GameObj {
         return positionY;
     }
 
+
     public int getWidth() {
         return width;
     }

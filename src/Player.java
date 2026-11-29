@@ -6,6 +6,9 @@ public class Player extends GameObj {
     private String playerName;
     private String playerID;
     public int health = 3;
+    public boolean bot;
+    public int facingX = 1;
+    public int facingY = 0;
 
     public Player(int positionX, int positionY, int width, int height, String playerName, String playerID) {
         super(positionX, positionY, width, height);
@@ -14,10 +17,11 @@ public class Player extends GameObj {
         this.playerID = playerID;
     }
 
-    public Player(String playerName) {
+    public Player(String playerName, Boolean botCheck) {
         super(randomPosition(), randomPosition(), 25, 25);
 
         this.playerName = playerName;
+        this.bot = botCheck;
         this.playerID = randomID();
     }
 
@@ -50,6 +54,18 @@ public class Player extends GameObj {
         return health;
     }
 
+    public void setFacingX(int facingX) {
+        this.facingX = facingX;
+    }
+
+    public void setFacingY(int facingY) {
+        this.facingY = facingY;
+    }
+
+    public boolean isBot() {
+        return bot;
+    }
+
     public void setPlayerName(String playerName) {
         this.playerName = playerName;
     }
@@ -59,7 +75,7 @@ public class Player extends GameObj {
     }
 
     public Projectile shoot() {
-        return new Projectile(getPositionX(), getPositionY(), 10, 10, this);
+        return new Projectile(getPositionX(), getPositionY(), 10, 10, this, facingX, facingY);
     }
 
     public void hit() {

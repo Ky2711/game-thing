@@ -18,6 +18,8 @@ public class LevelPanel extends JPanel {
     private boolean moveUp;
     private boolean moveDown;
     private Timer movementTimer;
+    private int ovalX;
+    private int ovalY;
 
     public LevelPanel(GridBagLayout layout) {
         super(layout);
@@ -27,10 +29,10 @@ public class LevelPanel extends JPanel {
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
 
-        int x = (this.getWidth() - 300) / 2;
-        int y = (this.getHeight() - 200) / 2;
+        ovalX = (this.getWidth() - 300) / 2;
+        ovalY = (this.getHeight() - 200) / 2;
 
-        drawTowerFloor(g, x, y);
+        drawTowerFloor(g, ovalX, ovalY);
     }
 
     public void drawTowerFloor(Graphics g, int x, int y) {
