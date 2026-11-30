@@ -1,3 +1,5 @@
+/* Katharine Leaver
+The GUI class controls what is displayed to the screen. GridBagConstraints is used to more easily position elements. */
 //Quincy Williams Just connected it to Controller class most was Katharine
 //Uses a seperate HashMap to keep track of the visual representation that is associated with each gameObj
 // this is usefull so a gameObj is associated with a visual version of itself.

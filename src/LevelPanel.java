@@ -1,3 +1,7 @@
+/* Katharine Leaver
+The LevelPanel class extends JPanel and serves as a custom panel for level screens.
+Originally this also worked with GUI to draw players, but the way we drew players to the screen changed.
+ */
 //Quincy also did some connection changes to make it work with controller. mostly katherine.
 import java.awt.Color;
 import java.awt.Graphics;
@@ -74,9 +78,9 @@ public class LevelPanel extends JPanel {
         setUpControls();
     }*/
 
-    public void drawProjectile(Graphics g) {
+    /* public void drawProjectile(Graphics g) {
         // TODO
-    }
+    }*/
 
     public boolean canMoveTo(int newX, int newY) {
         if (oval == null) {

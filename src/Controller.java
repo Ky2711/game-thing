@@ -129,9 +129,9 @@ public class Controller {
         return playersOnFloor == 1 && duelStarted.get(floor);
     }
 
-    public void playerLose() {
+    /*public void playerLose() {
 
-    }
+    }*/
 
     private void moveUpRoom(Player player) {
         int currentFloor = towerMap.get(player);
